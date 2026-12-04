@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * MAX/MSP CUE MANAGEMENT SYSTEM
- * DAVIDE
+ * ALBERTO NEW
  * ============================================================================
 
  * GENERAL DESCRIPTION:
@@ -220,7 +220,7 @@ function getDateTime() {
  */
 function checkCueBounds(cue){
     const cuesNumber = cueObj.arrayOfCues.length;
-    if(cue <= 0) {
+    if(cue < 0) {
         error(`\n Cue number must be > 0.`);
         return false;
     } else if (cue > cuesNumber + 1){
@@ -240,7 +240,7 @@ function checkCueBounds(cue){
  */
 function checkEventAndUpdate(event) {
     const currCue = event.getCue();
-    const currCueIndex = currCue - 1;
+    const currCueIndex = currCue;
     const currCueObj = cueObj.arrayOfCues[currCueIndex];
     const currEventType = event.getType();
     
@@ -302,10 +302,10 @@ maxAPI.addHandler("add", (cue, type, data) => {
     newEvent.setType(type);
     newEvent.setData(data);
     
-    if(cueObj.arrayOfCues[cue-1]){      // If the cue exists
-        checkEventAndUpdate(newEvent);   // Case 1 or 2
-    } else {                             // If the cue does not exist
-        createNewCueAndAddEvent(newEvent); // Case 3
+    if(cueObj.arrayOfCues[cue]){            // If the cue exists
+        checkEventAndUpdate(newEvent);      // Case 1 or 2
+    } else {                                // If the cue does not exist
+        createNewCueAndAddEvent(newEvent);  // Case 3
     }
     exportBackup();
 
@@ -630,7 +630,7 @@ maxAPI.addHandler("import", (filename) => {
 // });
 
 function exportBackup(){
-    const filenameWithDataAndFormat = 'BACKUP.'+cueObj.filename+'.' + getDateTime()+'.json';
+    const filenameWithDataAndFormat = 'cues_backup/BACKUP.'+cueObj.filename+'.' + getDateTime()+'.json';
 	const data = JSON.stringify(cueObj);
 	fs.writeFileSync(filenameWithDataAndFormat, data);
     maxAPI.post(`File Saved as BACKUP [ ${filenameWithDataAndFormat} ]`);
