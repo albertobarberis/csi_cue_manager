@@ -630,7 +630,7 @@ maxAPI.addHandler("import", (filename) => {
 // });
 
 function exportBackup(){
-    const filenameWithDataAndFormat = 'BACKUP.'+cueObj.filename+'.' + getDateTime()+'.json';
+    const filenameWithDataAndFormat = 'cues_backup/BACKUP.'+cueObj.filename+'.' + getDateTime()+'.json';
 	const data = JSON.stringify(cueObj);
 	fs.writeFileSync(filenameWithDataAndFormat, data);
     maxAPI.post(`File Saved as BACKUP [ ${filenameWithDataAndFormat} ]`);
